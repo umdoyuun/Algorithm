@@ -1,25 +1,21 @@
 #include <iostream>
 #include <algorithm>
-#include <unordered_set>
 using namespace std;
 
 int n, res;
 int abilty[21][21];
 bool visited[21];
-unordered_set<int> seen;
 
 int B, cnt;
 
 void add(int x) {
 	visited[x] = true;
 	cnt++;
-	B |= 1 << x;
 }
 
 void remove(int x) {
 	visited[x] = false;
 	cnt--;
-	B &= ~(1 << x);
 }
 
 void calc() {
@@ -45,13 +41,11 @@ void calc() {
 }
 
 void dfs(int x) {
-	if (seen.count(B)) return;
-	seen.insert(B);
 	if (cnt == n / 2) {
 		calc();
 		return;
 	}
-	for (int i = 1; i <= n; i++) {
+	for (int i = x + 1; i <= n; i++) {
 		if (visited[i]) continue;
 		add(i);
 		dfs(i);
@@ -71,11 +65,7 @@ int main() {
 			cin >> abilty[i][j];
 		}
 	}
-	for (int i = 1; i <= n; i++) {
-		add(i);
-		dfs(i);
-		remove(i);
-	}
+	dfs(0);
 	cout << res << '\n';
 	return 0;
 }
